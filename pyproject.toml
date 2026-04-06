@@ -1,0 +1,63 @@
+[tool.poetry]
+name = "ia-video-generator"
+version = "0.1.0"
+description = "AI video and image generation tool for social media (Windows NVIDIA CUDA optimized)"
+authors = ["Gustavo Oliveira <you@example.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+# Python 3.11+ required for NVIDIA CUDA support
+python = "^3.11"
+
+# Core ML/Vision dependencies
+# PyTorch 2.3+ with CUDA 12.1 support for NVIDIA GPUs
+# NOTE: Install via: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch = "2.3.1"
+torchvision = "0.18.1"
+torchaudio = "2.3.1"
+
+# Image processing
+pillow = "^10.0"
+
+# Numerical computing
+numpy = "^1.24"
+scipy = "^1.11"
+
+# Stable Diffusion 3.5 Image Generation
+diffusers = "^0.37.1"
+huggingface-hub = "^1.9.0"
+
+# Video codec support (H.264 for MP4 export)
+imageio-ffmpeg = ">=0.4.8"
+
+# Web UI framework
+gradio = "^6.11.0"
+accelerate = "^1.13.0"
+transformers = "^5.5.0"
+
+[tool.poetry.group.dev.dependencies]
+# Testing
+pytest = "^7.4"
+pytest-cov = "^4.1"
+
+# Code quality
+black = "^23.7"
+ruff = "^0.1"
+mypy = "^1.5"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"

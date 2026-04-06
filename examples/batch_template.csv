@@ -1,0 +1,5 @@
+prompt,tipo,duracao,plataforma,referencia_imagem,referencia_video_inicio,referencia_video_fim
+"beautiful sunset over mountains with golden hour lighting",imagem,,instagram,outputs/reference_images/sunset_ref.png,,
+"ocean waves at sunset with seagulls flying",video,30,tiktok,,outputs/reference_images/beach_start.png,outputs/reference_images/beach_end.png
+"portrait of a person smiling",imagem,,instagram,,,
+"forest walk with birds chirping",video,15,instagram,,,
